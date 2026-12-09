@@ -1,19 +1,18 @@
 class Solution {
 public:
     vector<int> dailyTemperatures(vector<int>& temperatures) {
-        int n = temperatures.size();
-        vector<int> result(n, 0);
-        stack<pair<int, int>> stk;
+        vector<int> ans(temperatures.size(), 0);
 
-        for(int i = n - 1; i >= 0 ; i--){
-            while(!stk.empty() && stk.top().first <= temperatures[i]){
+        stack<int> stk;
+        for(int right = temperatures.size() - 1; right >= 0; right--){
+            while(!stk.empty() && temperatures[right] >= temperatures[stk.top()]){
                 stk.pop();
             }
             if(!stk.empty()){
-                result[i] = stk.top().second - i;
+                ans[right] = stk.top() - right;
             }
-            stk.push({temperatures[i], i});
+            stk.push(right);
         }
-        return result;
+        return ans;
     }
 };
