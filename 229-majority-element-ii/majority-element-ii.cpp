@@ -11,6 +11,7 @@ public:
             if(frequency[nums[i]] == majority){
                 list.push_back(nums[i]);
             }
+            if(list.size() == 2) break;
         }
         return list;
     }
